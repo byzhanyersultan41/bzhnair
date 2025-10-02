@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BZHN Air — Авиакомпания</title>
+  <style>
+    :root{
+      --accent:#0366d6;
+      --bg:#f6f8fb;
+      --card:#fff;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:#111;line-height:1.5}
+
+    /* ===== HEADER ===== */
+    .header {
+      background:var(--card);
+      box-shadow:0 2px 6px rgba(0,0,0,0.05);
+      position:sticky;top:0;z-index:10;
+    }
+    .header__nav {
+      max-width:1100px;margin:auto;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:12px 20px;
+    }
+    .header__logo {font-size:20px;color:var(--accent);font-weight:700}
+    .header__menu {display:flex;list-style:none;gap:20px}
+    .header__link {
+      text-decoration:none;color:#111;font-weight:500;transition:color 0.3s;
+    }
+    .header__link:hover {color:var(--accent)}
+
+    /* ===== HERO ===== */
+    .hero {
+      background:url('https://picsum.photos/1600/600?blur=2') center/cover no-repeat;
+      color:white;text-align:center;
+      padding:100px 20px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+    }
+    .hero__title{font-size:40px;margin-bottom:16px;max-width:800px}
+    .hero__subtitle{font-size:18px;margin-bottom:20px}
+    .hero__btn{
+      background:var(--accent);color:white;border:0;padding:14px 28px;
+      font-size:16px;border-radius:8px;cursor:pointer;transition:all 0.3s;
+    }
+    .hero__btn:hover{background:#024cb3;transform:scale(1.05)}
+
+    /* ===== UNIVERSAL CONTAINER ===== */
+    .container{max-width:1100px;margin:auto;padding:40px 20px}
+    .section-title{text-align:center;font-size:26px;margin-bottom:24px}
+
+    /* ===== ROUTES ===== */
+    .routes__list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+    }
+    .routes__item{
+      background:var(--card);border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.06);
+      padding:20px;transition:transform 0.3s, box-shadow 0.3s;
+      display:flex;flex-direction:column;
+    }
+    .routes__item:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.12)}
+    .routes__img{width:100%;height:200px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+    .routes__title{margin-bottom:8px;font-size:18px;font-weight:600}
+
+    /* ===== ABOUT ===== */
+    .about__text{max-width:700px;margin:auto;text-align:center;font-size:16px}
+
+    /* ===== SERVICES PAGE ===== */
+    .services__list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+    }
+    .services__item{
+      background:var(--card);border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.06);
+      padding:20px;text-align:center;
+      display:flex;flex-direction:column;align-items:center;
+    }
+    .services__img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+    .services__subtitle{margin-bottom:8px;font-weight:600}
+
+    /* ===== PARTNERS ===== */
+    .partners__list{
+      display:flex;flex-wrap:wrap;gap:20px;
+      justify-content:center;align-items:center;
+    }
+    .partners__item{
+      flex:0 1 150px;
+      background:white;padding:20px;
+      border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.05);
+      text-align:center;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer{
+      background:#1f2937;color:#d1d5db;
+      padding:30px 20px;margin-top:40px;text-align:center;font-size:14px
+    }
+    .footer__link{color:var(--accent);text-decoration:none}
+    .footer__link:hover{text-decoration:underline}
+
+    /* ===== ADAPTIVE ===== */
+    @media(max-width:600px){
+      .hero__title{font-size:28px}
+      .hero__subtitle{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <nav class="header__nav">
+    <div class="header__logo">BZHN Air</div>
+    <ul class="header__menu">
+      <li><a class="header__link" href="#routes">Маршруты</a></li>
+      <li><a class="header__link" href="#about">О нас</a></li>
+      <li><a class="header__link" href="#services">Услуги</a></li>
+      <li><a class="header__link" href="#contacts">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <h1 class="hero__title">Летаем вместе с BZHN Air</h1>
+  <p class="hero__subtitle">Быстро, удобно и безопасно ✈️</p>
+  <button class="hero__btn">Купить билет</button>
+</section>
+
+<!-- ===== ROUTES ===== -->
+<div class="container routes" id="routes">
+  <h2 class="section-title">Популярные направления</h2>
+  <div class="routes__list">
+    <div class="routes__item">
+      <img src="https://picsum.photos/400/250?1" alt="Москва" class="routes__img">
+      <h3 class="routes__title">Алматы → Москва</h3>
+      <p class="routes__text">Ежедневные прямые рейсы</p>
+    </div>
+    <div class="routes__item">
+      <img src="https://picsum.photos/400/250?2" alt="Стамбул" class="routes__img">
+      <h3 class="routes__title">Алматы → Стамбул</h3>
+      <p class="routes__text">Комфортные перелёты 3 раза в неделю</p>
+    </div>
+    <div class="routes__item">
+      <img src="https://picsum.photos/400/250?3" alt="Дубай" class="routes__img">
+      <h3 class="routes__title">Алматы → Дубай</h3>
+      <p class="routes__text">Популярное направление для отдыха</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="container about" id="about">
+  <h2 class="section-title">О компании</h2>
+  <p class="about__text">
+    BZHN Air — современная авиакомпания, предлагающая удобные перелёты по Казахстану и за его пределами.
+    Мы заботимся о комфорте и безопасности пассажиров, предоставляем доступные цены и высокий уровень сервиса.
+  </p>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<div class="container services" id="services">
+  <h2 class="section-title">Наши услуги</h2>
+  <div class="services__list">
+    <div class="services__item">
+      <img src="https://picsum.photos/400/200?4" alt="Авиаперевозки" class="services__img">
+      <h3 class="services__subtitle">Авиаперевозки</h3>
+      <p class="services__text">Быстрая доставка пассажиров и грузов в любую точку.</p>
+    </div>
+    <div class="services__item">
+      <img src="https://picsum.photos/400/200?5" alt="VIP-залы" class="services__img">
+      <h3 class="services__subtitle">VIP-залы</h3>
+      <p class="services__text">Комфортные лаундж-зоны для вашего удобства.</p>
+    </div>
+    <div class="services__item">
+      <img src="https://picsum.photos/400/200?6" alt="Трансфер" class="services__img">
+      <h3 class="services__subtitle">Трансфер</h3>
+      <p class="services__text">Организация трансфера из аэропорта и обратно.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PARTNERS ===== -->
+<div class="container partners">
+  <h2 class="section-title">Наши партнёры</h2>
+  <div class="partners__list">
+    <div class="partners__item">Partner 1</div>
+    <div class="partners__item">Partner 2</div>
+    <div class="partners__item">Partner 3</div>
+    <div class="partners__item">Partner 4</div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contacts">
+  <p>© 2025 BZHN Air. Все права защищены.</p>
+  <p>Телефон: +7 (700) 123-45-67 | Email: 
+    <a class="footer__link" href="mailto:info@bzhn.kz">info@bzhn.kz</a>
+  </p>
+</footer>
+
+</body>
+</html>
